@@ -82,6 +82,7 @@ class PlayerActivity : AppCompatActivity() {
                     it.addListener(listener)
                     binding.playerView.player = it
                 }
+                videoDisabled(false)
                 load()
             }
         }, ContextCompat.getMainExecutor(this))
@@ -161,6 +162,10 @@ class PlayerActivity : AppCompatActivity() {
     private fun setupButtons() {
         binding.btnToggleAudioMode.setOnClickListener {
             if (videoDetails == null) return@setOnClickListener
+            if (videoDetails?.streams?.none { it.isAudioOnly } == true) {
+                toast("Audio saja tidak tersedia")
+                return@setOnClickListener
+            }
             audioOnly = !audioOnly
             binding.layoutAudioOnly.visibility = if (audioOnly) View.VISIBLE else View.GONE
             binding.btnToggleAudioMode.text = if (audioOnly) "Mode Video" else "Mode Audio"
@@ -177,6 +182,13 @@ class PlayerActivity : AppCompatActivity() {
         }
         binding.btnDownload.setOnClickListener {
             val title = videoDetails?.title ?: return@setOnClickListener
+            val izin = android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+            if (Build.VERSION.SDK_INT in 23..28 &&
+                checkSelfPermission(izin) != android.content.pm.PackageManager.PERMISSION_GRANTED) {
+                requestPermissions(arrayOf(izin), 1)
+                toast("Izinkan penyimpanan, lalu tekan Unduh lagi")
+                return@setOnClickListener
+            }
             choose("Unduh") { s -> DownloadHelper.downloadMedia(this, title, s.url, s.isAudioOnly) }
         }
         binding.btnSpeed.setOnClickListener {

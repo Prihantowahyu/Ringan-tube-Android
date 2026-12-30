@@ -1,5 +1,6 @@
 package com.whytube.app
 
+import android.app.PendingIntent
 import android.content.Intent
 import android.os.Handler
 import android.os.Looper
@@ -34,7 +35,11 @@ class PlaybackService : MediaSessionService() {
             .build()
 
         // URI hilang saat dikirim lewat sesi; pulihkan dari requestMetadata
+        val open = PendingIntent.getActivity(
+            this, 0, packageManager.getLaunchIntentForPackage(packageName),
+            PendingIntent.FLAG_IMMUTABLE)
         session = MediaSession.Builder(this, player)
+            .setSessionActivity(open)
             .setCallback(object : MediaSession.Callback {
                 override fun onAddMediaItems(
                     mediaSession: MediaSession,
