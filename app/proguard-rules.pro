@@ -17,3 +17,9 @@
 
 # Keep Models
 -keep class com.whytube.app.api.** { *; }
+
+# NewPipeExtractor
+-keep class org.schabi.newpipe.extractor.** { *; }
+-keep class org.mozilla.javascript.** { *; }
+-dontwarn org.mozilla.**
+-dontwarn javax.script.**

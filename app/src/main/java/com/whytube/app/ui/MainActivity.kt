@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import com.whytube.app.R
 import com.whytube.app.api.InvidiousApi
 import com.whytube.app.api.VideoItem
+import com.whytube.app.api.YouTube
 import com.whytube.app.databinding.ActivityMainBinding
 import com.whytube.app.utils.FavoritesManager
 import kotlinx.coroutines.launch
@@ -111,7 +112,7 @@ class MainActivity : AppCompatActivity() {
         currentCategory = "search"
 
         lifecycleScope.launch {
-            val result = InvidiousApi.search(query)
+            val result = YouTube.search(query)
             showLoading(false)
 
             result.onSuccess { videos ->
