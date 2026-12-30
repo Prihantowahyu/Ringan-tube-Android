@@ -11,12 +11,24 @@ android {
         applicationId = "com.whytube.app"
         minSdk = 21
         targetSdk = 34
-        versionCode = 2
-        versionName = "1.1.0-RinganTube"
+        val build = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 2
+        versionCode = build
+        versionName = "1.2.$build"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
+        }
+    }
+
+    // Kunci tetap dari GitHub Secrets, agar update bisa menimpa versi lama
+    System.getenv("KEYSTORE_FILE")?.let { path ->
+        signingConfigs.getByName("debug") {
+            storeFile = file(path)
+            storeType = "pkcs12"
+            storePassword = System.getenv("KEYSTORE_PASSWORD")
+            keyAlias = "ringantube"
+            keyPassword = System.getenv("KEYSTORE_PASSWORD")
         }
     }
 
@@ -44,6 +56,7 @@ android {
 
     buildFeatures {
         viewBinding = true
+        buildConfig = true
     }
 }
 

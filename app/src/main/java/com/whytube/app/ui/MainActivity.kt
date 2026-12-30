@@ -40,6 +40,7 @@ class MainActivity : AppCompatActivity() {
         setupSwipeRefresh()
 
         loadTrending()
+        if (savedInstanceState == null) com.whytube.app.utils.Updater.check(this)
     }
 
     private fun setupPlatformHub() {
